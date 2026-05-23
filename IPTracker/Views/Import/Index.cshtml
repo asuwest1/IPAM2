@@ -1,0 +1,159 @@
+@model IEnumerable<IPTracker.Models.ImportHistory>
+@{
+    ViewData["Title"] = "RVTools Import";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="mb-0"><i class="bi bi-file-earmark-excel me-2 text-success"></i>RVTools Import</h2>
+        <p class="text-muted mb-0">Upload weekly RVTools Excel exports to sync VM IP data</p>
+    </div>
+</div>
+
+<!-- Upload Card -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-success text-white fw-semibold">
+        <i class="bi bi-upload me-2"></i>Upload RVTools Export
+    </div>
+    <div class="card-body">
+        <form asp-action="Upload" method="post" enctype="multipart/form-data" id="uploadForm">
+            @Html.AntiForgeryToken()
+            <div class="row align-items-end g-3">
+                <div class="col-md-8">
+                    <label class="form-label fw-semibold">Select RVTools Excel File (.xlsx)</label>
+                    <input type="file" name="file" id="fileInput" class="form-control"
+                           accept=".xlsx,.xls" required />
+                    <div class="form-text">
+                        Export RVTools with the <strong>Export All to xlsx</strong> option. The vInfo sheet is required.
+                        Maximum file size: 50MB.
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <button type="submit" class="btn btn-success w-100" id="uploadBtn">
+                        <i class="bi bi-cloud-upload me-1"></i>Import File
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <div id="uploadProgress" class="mt-3 d-none">
+            <div class="alert alert-info">
+                <div class="d-flex align-items-center">
+                    <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+                    Processing import, please wait...
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- RVTools Instructions -->
+<div class="card border-0 shadow-sm mb-4 border-info">
+    <div class="card-header bg-transparent fw-semibold text-info">
+        <i class="bi bi-info-circle me-2"></i>How to Export from RVTools
+    </div>
+    <div class="card-body">
+        <ol class="mb-0">
+            <li>Open <strong>RVTools</strong> and connect to your vCenter server</li>
+            <li>Wait for data to populate across all tabs</li>
+            <li>Go to <strong>File → Export All to xlsx</strong></li>
+            <li>Save the file and upload it here</li>
+        </ol>
+        <div class="mt-3">
+            <strong>Data imported from RVTools:</strong>
+            <ul class="mb-0">
+                <li>VM Name, Power State, OS</li>
+                <li>Primary IP Address &amp; MAC Address</li>
+                <li>DNS Name, vCenter, ESX Host, Cluster</li>
+                <li>Annotations / Notes</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Import History -->
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-transparent fw-semibold">
+        <i class="bi bi-clock-history me-2"></i>Import History
+    </div>
+    <div class="card-body p-0">
+        @if (!Model.Any())
+        {
+            <div class="text-center text-muted py-5">
+                <i class="bi bi-file-earmark-excel fs-1 d-block mb-2"></i>
+                No imports yet.
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>File Name</th>
+                            <th>Import Date</th>
+                            <th>VMs</th>
+                            <th>IPs Processed</th>
+                            <th>New</th>
+                            <th>Updated</th>
+                            <th>Status</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var imp in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <a asp-action="Details" asp-route-id="@imp.Id">
+                                        <i class="bi bi-file-excel me-1 text-success"></i>@imp.FileName
+                                    </a>
+                                </td>
+                                <td class="text-nowrap">@imp.ImportedAt.ToString("MM/dd/yyyy HH:mm")</td>
+                                <td>@imp.VmsImported</td>
+                                <td>@imp.IpsProcessed</td>
+                                <td><span class="badge bg-success">+@imp.NewRecords</span></td>
+                                <td><span class="badge bg-primary">~@imp.UpdatedRecords</span></td>
+                                <td>
+                                    @if (imp.Status == "Success")
+                                    {
+                                        <span class="badge bg-success"><i class="bi bi-check me-1"></i>Success</span>
+                                    }
+                                    else if (imp.Status == "Processing")
+                                    {
+                                        <span class="badge bg-warning">Processing</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger" title="@imp.ErrorMessage">Failed</span>
+                                    }
+                                </td>
+                                <td class="text-nowrap">
+                                    <a asp-action="Details" asp-route-id="@imp.Id" class="btn btn-sm btn-outline-secondary py-0">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <form asp-action="Delete" asp-route-id="@imp.Id" method="post" class="d-inline"
+                                          onsubmit="return confirm('Delete this import record?')">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-outline-danger py-0">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+<script>
+document.getElementById('uploadForm').addEventListener('submit', function() {
+    document.getElementById('uploadBtn').disabled = true;
+    document.getElementById('uploadProgress').classList.remove('d-none');
+});
+</script>
+}

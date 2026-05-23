@@ -1,0 +1,76 @@
+@model IPTracker.Models.Network
+@{
+    ViewData["Title"] = "Add Network";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="bi bi-plus-circle me-2"></i>Add Network</h2>
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>Back
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm" style="max-width:700px">
+    <div class="card-body">
+        <form asp-action="Create" method="post">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label asp-for="NetworkAddress" class="form-label fw-semibold"></label>
+                    <input asp-for="NetworkAddress" class="form-control" placeholder="192.168.1.0" />
+                    <span asp-validation-for="NetworkAddress" class="text-danger small"></span>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="CidrPrefix" class="form-label fw-semibold"></label>
+                    <select asp-for="CidrPrefix" class="form-select">
+                        @for (int i = 8; i <= 30; i++)
+                        {
+                            <option value="@i" selected="@(i == 24)">/@@i</option>
+                        }
+                    </select>
+                    <span asp-validation-for="CidrPrefix" class="text-danger small"></span>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="Gateway" class="form-label fw-semibold"></label>
+                    <input asp-for="Gateway" class="form-control" placeholder="192.168.1.1" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Description" class="form-label fw-semibold"></label>
+                    <input asp-for="Description" class="form-control" placeholder="Server subnet, management VLAN..." />
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="VlanId" class="form-label fw-semibold"></label>
+                    <input asp-for="VlanId" class="form-control" placeholder="100" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-semibold">Active</label>
+                    <div class="form-check mt-1">
+                        <input asp-for="IsActive" class="form-check-input" type="checkbox" />
+                        <label asp-for="IsActive" class="form-check-label">Active network</label>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Site" class="form-label fw-semibold"></label>
+                    <input asp-for="Site" class="form-control" placeholder="Main Campus, DC1..." />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Location" class="form-label fw-semibold"></label>
+                    <input asp-for="Location" class="form-control" placeholder="Building A, Floor 2..." />
+                </div>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-check-circle me-1"></i>Save Network
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScripts" />
+}

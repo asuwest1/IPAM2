@@ -1,0 +1,143 @@
+@model IPTracker.Models.IpAddress
+@{
+    ViewData["Title"] = Model.Address;
+}
+
+<div class="d-flex justify-content-between align-items-start mb-3">
+    <div>
+        <h2 class="mb-0"><i class="bi bi-hdd-network me-2"></i>@Model.Address</h2>
+        <p class="text-muted mb-0">@(Model.Hostname ?? Model.DnsName ?? "Unnamed")</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
+            <i class="bi bi-pencil me-1"></i>Edit
+        </a>
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i>Back
+        </a>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-transparent fw-semibold">
+                <i class="bi bi-info-circle me-2"></i>IP Details
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">IP Address</dt>
+                    <dd class="col-sm-8 fw-mono">@Model.Address</dd>
+
+                    <dt class="col-sm-4">Status</dt>
+                    <dd class="col-sm-8">
+                        @{
+                            var sc = Model.Status switch { IPTracker.Models.IpStatus.Assigned => "success", IPTracker.Models.IpStatus.Available => "secondary", IPTracker.Models.IpStatus.Reserved => "warning", _ => "danger" };
+                        }
+                        <span class="badge bg-@sc">@Model.Status</span>
+                    </dd>
+
+                    <dt class="col-sm-4">Network</dt>
+                    <dd class="col-sm-8">
+                        @if (Model.Network != null)
+                        {
+                            <a asp-controller="Networks" asp-action="Details" asp-route-id="@Model.Network.Id">@Model.Network.Cidr</a>
+                            @if (!string.IsNullOrEmpty(Model.Network.Description))
+                            {
+                                <small class="text-muted"> — @Model.Network.Description</small>
+                            }
+                        }
+                        else { <span class="text-muted">Not assigned to a network</span> }
+                    </dd>
+
+                    <dt class="col-sm-4">Hostname</dt>
+                    <dd class="col-sm-8">@(Model.Hostname ?? "-")</dd>
+
+                    <dt class="col-sm-4">DNS Name</dt>
+                    <dd class="col-sm-8">@(Model.DnsName ?? "-")</dd>
+
+                    <dt class="col-sm-4">MAC Address</dt>
+                    <dd class="col-sm-8 fw-mono">@(Model.MacAddress ?? "-")</dd>
+
+                    <dt class="col-sm-4">Device Type</dt>
+                    <dd class="col-sm-8">@(Model.DeviceType?.ToString() ?? "-")</dd>
+
+                    <dt class="col-sm-4">Assigned To</dt>
+                    <dd class="col-sm-8">@(Model.AssignedTo ?? "-")</dd>
+
+                    <dt class="col-sm-4">Owner</dt>
+                    <dd class="col-sm-8">@(Model.Owner ?? "-")</dd>
+
+                    <dt class="col-sm-4">Environment</dt>
+                    <dd class="col-sm-8">@(Model.Environment ?? "-")</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-transparent fw-semibold">
+                <i class="bi bi-hdd me-2"></i>Virtualization / System Info
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Operating System</dt>
+                    <dd class="col-sm-8">@(Model.OperatingSystem ?? "-")</dd>
+
+                    <dt class="col-sm-4">VM Name</dt>
+                    <dd class="col-sm-8">@(Model.VmName ?? "-")</dd>
+
+                    <dt class="col-sm-4">vCenter</dt>
+                    <dd class="col-sm-8">@(Model.VCenter ?? "-")</dd>
+
+                    <dt class="col-sm-4">ESX Host</dt>
+                    <dd class="col-sm-8">@(Model.EsxHost ?? "-")</dd>
+
+                    <dt class="col-sm-4">Power State</dt>
+                    <dd class="col-sm-8">
+                        @if (!string.IsNullOrEmpty(Model.PowerState))
+                        {
+                            var pwClass = Model.PowerState.ToLower().Contains("on") ? "success" : "secondary";
+                            <span class="badge bg-@pwClass">@Model.PowerState</span>
+                        }
+                        else { <span>-</span> }
+                    </dd>
+
+                    <dt class="col-sm-4">Source</dt>
+                    <dd class="col-sm-8">
+                        @if (Model.Source == "RVTools")
+                        {
+                            <span class="badge bg-success-subtle text-success border border-success-subtle">RVTools</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-info-subtle text-info border border-info-subtle">Manual</span>
+                        }
+                    </dd>
+
+                    <dt class="col-sm-4">Last Seen</dt>
+                    <dd class="col-sm-8">@(Model.LastSeen?.ToString("MM/dd/yyyy HH:mm") ?? "-")</dd>
+
+                    <dt class="col-sm-4">Added</dt>
+                    <dd class="col-sm-8">@Model.CreatedAt.ToString("MM/dd/yyyy HH:mm")</dd>
+
+                    <dt class="col-sm-4">Updated</dt>
+                    <dd class="col-sm-8">@Model.UpdatedAt.ToString("MM/dd/yyyy HH:mm")</dd>
+                </dl>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.Notes))
+        {
+            <div class="card border-0 shadow-sm mt-3">
+                <div class="card-header bg-transparent fw-semibold">
+                    <i class="bi bi-sticky me-2"></i>Notes
+                </div>
+                <div class="card-body">
+                    <p class="mb-0">@Model.Notes</p>
+                </div>
+            </div>
+        }
+    </div>
+</div>

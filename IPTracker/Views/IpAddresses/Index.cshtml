@@ -1,0 +1,207 @@
+@model IEnumerable<IPTracker.Models.IpAddress>
+@{
+    ViewData["Title"] = "IP Addresses";
+    int page = ViewBag.Page;
+    int totalPages = ViewBag.TotalPages;
+    int totalCount = ViewBag.TotalCount;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="mb-0"><i class="bi bi-hdd-network me-2"></i>IP Addresses</h2>
+        <small class="text-muted">@totalCount record@(totalCount != 1 ? "s" : "") found</small>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="Create" class="btn btn-success">
+            <i class="bi bi-plus-circle me-1"></i>Add IP
+        </a>
+        <a asp-controller="Import" asp-action="Index" class="btn btn-outline-success">
+            <i class="bi bi-upload me-1"></i>RVTools Import
+        </a>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="card border-0 shadow-sm mb-3">
+    <div class="card-body">
+        <form method="get" class="row g-2 align-items-end">
+            <div class="col-12 col-md-4">
+                <label class="form-label small fw-semibold">Search</label>
+                <input name="search" value="@ViewBag.Search" class="form-control form-control-sm"
+                       placeholder="IP, hostname, DNS, MAC, assigned to..." />
+            </div>
+            <div class="col-6 col-md-2">
+                <label class="form-label small fw-semibold">Network</label>
+                <select name="networkId" class="form-select form-select-sm">
+                    <option value="">All Networks</option>
+                    @foreach (var net in ViewBag.Networks as Microsoft.AspNetCore.Mvc.Rendering.SelectList ?? new Microsoft.AspNetCore.Mvc.Rendering.SelectList(new List<string>()))
+                    {
+                        <option value="@net.Value" selected="@(net.Value == ViewBag.NetworkId?.ToString())">@net.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="col-6 col-md-2">
+                <label class="form-label small fw-semibold">Status</label>
+                <select name="status" class="form-select form-select-sm">
+                    <option value="">All Statuses</option>
+                    @foreach (var s in Enum.GetValues<IPTracker.Models.IpStatus>())
+                    {
+                        <option value="@s" selected="@(ViewBag.Status?.ToString() == s.ToString())">@s</option>
+                    }
+                </select>
+            </div>
+            <div class="col-6 col-md-2">
+                <label class="form-label small fw-semibold">Device Type</label>
+                <select name="deviceType" class="form-select form-select-sm">
+                    <option value="">All Types</option>
+                    @foreach (var dt in Enum.GetValues<IPTracker.Models.DeviceType>())
+                    {
+                        <option value="@dt" selected="@(ViewBag.DeviceType?.ToString() == dt.ToString())">@dt</option>
+                    }
+                </select>
+            </div>
+            <div class="col-6 col-md-1">
+                <button type="submit" class="btn btn-primary btn-sm w-100">
+                    <i class="bi bi-search"></i>
+                </button>
+            </div>
+            <div class="col-6 col-md-1">
+                <a asp-action="Index" class="btn btn-outline-secondary btn-sm w-100">Clear</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Table -->
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-sm table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>IP Address</th>
+                        <th>Hostname / DNS Name</th>
+                        <th>Network</th>
+                        <th>Status</th>
+                        <th>Device Type</th>
+                        <th>Assigned To</th>
+                        <th>OS / vCenter</th>
+                        <th>Source</th>
+                        <th>Last Seen</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="10" class="text-center text-muted py-5">
+                                <i class="bi bi-hdd-network fs-1 d-block mb-2"></i>
+                                No IP addresses found.
+                            </td>
+                        </tr>
+                    }
+                    @foreach (var ip in Model)
+                    {
+                        <tr>
+                            <td class="fw-mono fw-semibold">
+                                <a asp-action="Details" asp-route-id="@ip.Id" class="text-decoration-none">@ip.Address</a>
+                            </td>
+                            <td>
+                                <div>@(ip.Hostname ?? "-")</div>
+                                @if (!string.IsNullOrEmpty(ip.DnsName) && ip.DnsName != ip.Hostname)
+                                {
+                                    <small class="text-muted">@ip.DnsName</small>
+                                }
+                            </td>
+                            <td>
+                                @if (ip.Network != null)
+                                {
+                                    <a asp-controller="Networks" asp-action="Details" asp-route-id="@ip.Network.Id" class="text-decoration-none">
+                                        <span class="badge bg-light text-dark border">@ip.Network.Cidr</span>
+                                    </a>
+                                }
+                                else { <span class="text-muted">-</span> }
+                            </td>
+                            <td>
+                                @{
+                                    var statusClass = ip.Status switch
+                                    {
+                                        IPTracker.Models.IpStatus.Assigned => "success",
+                                        IPTracker.Models.IpStatus.Available => "secondary",
+                                        IPTracker.Models.IpStatus.Reserved => "warning",
+                                        IPTracker.Models.IpStatus.Deprecated => "danger",
+                                        _ => "secondary"
+                                    };
+                                }
+                                <span class="badge bg-@statusClass">@ip.Status</span>
+                            </td>
+                            <td>
+                                @if (ip.DeviceType.HasValue)
+                                {
+                                    var dtIcon = ip.DeviceType.Value switch
+                                    {
+                                        IPTracker.Models.DeviceType.VirtualMachine => "bi-hdd",
+                                        IPTracker.Models.DeviceType.PhysicalServer => "bi-server",
+                                        IPTracker.Models.DeviceType.NetworkDevice => "bi-router",
+                                        _ => "bi-pc-display"
+                                    };
+                                    <small><i class="bi @dtIcon me-1"></i>@ip.DeviceType.Value</small>
+                                }
+                            </td>
+                            <td>@(ip.AssignedTo ?? "-")</td>
+                            <td>
+                                <div class="small">@(ip.OperatingSystem ?? "-")</div>
+                                @if (!string.IsNullOrEmpty(ip.VCenter))
+                                {
+                                    <small class="text-muted">@ip.VCenter</small>
+                                }
+                            </td>
+                            <td>
+                                @if (ip.Source == "RVTools")
+                                {
+                                    <span class="badge bg-success-subtle text-success border border-success-subtle">RVTools</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-info-subtle text-info border border-info-subtle">Manual</span>
+                                }
+                            </td>
+                            <td class="text-nowrap small text-muted">
+                                @(ip.LastSeen.HasValue ? ip.LastSeen.Value.ToString("MM/dd/yyyy") : "-")
+                            </td>
+                            <td class="text-nowrap">
+                                <a asp-action="Edit" asp-route-id="@ip.Id" class="btn btn-sm btn-outline-primary py-0">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@ip.Id" class="btn btn-sm btn-outline-danger py-0">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Pagination -->
+@if (totalPages > 1)
+{
+    <nav class="mt-3">
+        <ul class="pagination pagination-sm justify-content-center">
+            @for (int i = 1; i <= totalPages; i++)
+            {
+                <li class="page-item @(i == page ? "active" : "")">
+                    <a class="page-link" asp-action="Index"
+                       asp-route-search="@ViewBag.Search"
+                       asp-route-networkId="@ViewBag.NetworkId"
+                       asp-route-status="@ViewBag.Status"
+                       asp-route-deviceType="@ViewBag.DeviceType"
+                       asp-route-page="@i">@i</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}

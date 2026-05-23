@@ -1,0 +1,278 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="row g-3 mb-4">
+    <div class="col-12">
+        <h2 class="mb-0"><i class="bi bi-speedometer2 me-2"></i>Dashboard</h2>
+        <p class="text-muted">IP Address Tracking System</p>
+    </div>
+</div>
+
+<!-- Summary Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body text-center">
+                <div class="display-6 fw-bold text-primary">@Model.TotalIpAddresses</div>
+                <div class="text-muted small">Total IPs Tracked</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body text-center">
+                <div class="display-6 fw-bold text-success">@Model.AssignedIps</div>
+                <div class="text-muted small">Assigned</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body text-center">
+                <div class="display-6 fw-bold text-info">@Model.TotalNetworks</div>
+                <div class="text-muted small">Networks</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body text-center">
+                <div class="display-6 fw-bold text-warning">@Model.TotalVMs</div>
+                <div class="text-muted small">Virtual Machines</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body text-center">
+                <div class="fs-4 fw-bold text-secondary">@Model.AvailableIps</div>
+                <div class="text-muted small">Available</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body text-center">
+                <div class="fs-4 fw-bold text-secondary">@Model.ReservedIps</div>
+                <div class="text-muted small">Reserved</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body text-center">
+                <div class="fs-4 fw-bold text-secondary">@Model.TotalPhysicalServers</div>
+                <div class="text-muted small">Physical Servers</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body text-center">
+                @if (Model.LastImport.HasValue)
+                {
+                    <div class="fs-6 fw-bold text-secondary">@Model.LastImport.Value.ToString("MM/dd/yyyy")</div>
+                    <div class="text-muted small">Last RVTools Import</div>
+                }
+                else
+                {
+                    <div class="fs-6 fw-bold text-danger">No Import</div>
+                    <div class="text-muted small">RVTools Not Yet Imported</div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <!-- Network Utilization -->
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-transparent fw-semibold">
+                <i class="bi bi-router me-2"></i>Network Utilization
+            </div>
+            <div class="card-body p-0">
+                @if (!Model.NetworkUtilizations.Any())
+                {
+                    <div class="text-center text-muted py-4">
+                        <i class="bi bi-router fs-1 d-block mb-2"></i>
+                        No networks configured. <a asp-controller="Networks" asp-action="Create">Add one</a>
+                    </div>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-sm table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Network</th>
+                                    <th>Used</th>
+                                    <th>Utilization</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var n in Model.NetworkUtilizations)
+                                {
+                                    var pct = Math.Min((int)n.UtilizationPercent, 100);
+                                    var barClass = pct > 80 ? "bg-danger" : pct > 60 ? "bg-warning" : "bg-success";
+                                    <tr>
+                                        <td>
+                                            <a asp-controller="Networks" asp-action="Details" asp-route-id="@n.Network.Id">
+                                                @n.Network.Cidr
+                                            </a>
+                                            @if (!string.IsNullOrEmpty(n.Network.Description))
+                                            {
+                                                <small class="text-muted d-block">@n.Network.Description</small>
+                                            }
+                                        </td>
+                                        <td class="text-nowrap">@n.AssignedCount / @n.TotalUsable</td>
+                                        <td style="min-width:120px">
+                                            <div class="progress" style="height:8px">
+                                                <div class="progress-bar @barClass" style="width:@pct%"></div>
+                                            </div>
+                                            <small class="text-muted">@pct%</small>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Imports -->
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
+                <span class="fw-semibold"><i class="bi bi-file-earmark-excel me-2"></i>Recent RVTools Imports</span>
+                <a asp-controller="Import" asp-action="Index" class="btn btn-sm btn-outline-success">
+                    <i class="bi bi-upload me-1"></i>Import
+                </a>
+            </div>
+            <div class="card-body p-0">
+                @if (!Model.RecentImports.Any())
+                {
+                    <div class="text-center text-muted py-4">
+                        <i class="bi bi-file-earmark-excel fs-1 d-block mb-2"></i>
+                        No imports yet. <a asp-controller="Import" asp-action="Index">Upload RVTools export</a>
+                    </div>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-sm table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>File</th>
+                                    <th>Date</th>
+                                    <th>Result</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var imp in Model.RecentImports)
+                                {
+                                    <tr>
+                                        <td>
+                                            <a asp-controller="Import" asp-action="Details" asp-route-id="@imp.Id">
+                                                <i class="bi bi-file-excel me-1 text-success"></i>
+                                                @(imp.FileName.Length > 30 ? imp.FileName[..27] + "..." : imp.FileName)
+                                            </a>
+                                        </td>
+                                        <td class="text-nowrap">@imp.ImportedAt.ToString("MM/dd/yyyy HH:mm")</td>
+                                        <td>
+                                            @if (imp.Status == "Success")
+                                            {
+                                                <span class="badge bg-success">@imp.VmsImported VMs</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-danger">Failed</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Device Type Breakdown -->
+    @if (Model.IpsByDeviceType.Any())
+    {
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-transparent fw-semibold">
+                    <i class="bi bi-bar-chart me-2"></i>IPs by Device Type
+                </div>
+                <div class="card-body">
+                    @foreach (var kv in Model.IpsByDeviceType.OrderByDescending(k => k.Value))
+                    {
+                        var total = Model.TotalIpAddresses > 0 ? kv.Value * 100 / Model.TotalIpAddresses : 0;
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="me-2" style="width:140px">@kv.Key</span>
+                            <div class="progress flex-grow-1 me-2" style="height:8px">
+                                <div class="progress-bar bg-primary" style="width:@total%"></div>
+                            </div>
+                            <span class="text-muted small">@kv.Value</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Recently Added -->
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
+                <span class="fw-semibold"><i class="bi bi-clock-history me-2"></i>Recently Added</span>
+                <a asp-controller="IpAddresses" asp-action="Index" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <div class="card-body p-0">
+                @if (!Model.RecentlyAdded.Any())
+                {
+                    <div class="text-center text-muted py-4">No IP addresses tracked yet.</div>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-sm table-hover mb-0">
+                            <thead class="table-light">
+                                <tr><th>IP Address</th><th>Hostname</th><th>Type</th></tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var ip in Model.RecentlyAdded)
+                                {
+                                    <tr>
+                                        <td>
+                                            <a asp-controller="IpAddresses" asp-action="Details" asp-route-id="@ip.Id">
+                                                @ip.Address
+                                            </a>
+                                        </td>
+                                        <td>@(ip.Hostname ?? ip.DnsName ?? "-")</td>
+                                        <td>
+                                            @if (ip.DeviceType.HasValue)
+                                            {
+                                                <span class="badge bg-secondary">@ip.DeviceType.Value</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

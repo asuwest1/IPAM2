@@ -1,0 +1,76 @@
+/* IP Address Manager - Custom Styles */
+
+body {
+    background-color: #f8f9fa;
+    font-size: 0.9rem;
+}
+
+.navbar-brand {
+    font-size: 1.1rem;
+    letter-spacing: 0.03em;
+}
+
+.fw-mono {
+    font-family: Consolas, 'Courier New', monospace;
+}
+
+.card {
+    border-radius: 8px;
+}
+
+.card-header {
+    border-radius: 8px 8px 0 0 !important;
+    font-size: 0.9rem;
+}
+
+.table th {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.progress {
+    border-radius: 4px;
+}
+
+.badge {
+    font-weight: 500;
+    font-size: 0.75em;
+}
+
+.footer {
+    border-top: 1px solid #dee2e6;
+    font-size: 0.8rem;
+}
+
+/* IP status color legend */
+.status-assigned { color: #198754; }
+.status-available { color: #6c757d; }
+.status-reserved { color: #ffc107; }
+.status-deprecated { color: #dc3545; }
+
+/* Drag and drop upload area */
+.upload-zone {
+    border: 2px dashed #dee2e6;
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.upload-zone:hover, .upload-zone.dragover {
+    border-color: #198754;
+    background-color: #f0fff4;
+}
+
+/* Responsive table helper */
+@media (max-width: 768px) {
+    .table-responsive .table {
+        font-size: 0.8rem;
+    }
+}
