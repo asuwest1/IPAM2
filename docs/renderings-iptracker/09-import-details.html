@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Import Details: RVTools_20260520.xlsx — IP Address Manager</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    body { font-size: 0.9rem; background-color: #f8f9fa; }
+    .fw-mono { font-family: Consolas, monospace; }
+    .stat-number { font-size: 2rem; font-weight: 700; line-height: 1; }
+    .stat-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6c757d; margin-top: 4px; }
+    .table th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    .table td { vertical-align: middle; }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand fw-semibold" href="#">
+      <i class="bi bi-hdd-network-fill me-2 text-primary"></i>IP Address Manager
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" href="#"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#"><i class="bi bi-hdd-network me-1"></i>IP Addresses</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#"><i class="bi bi-router me-1"></i>Networks</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active text-success" href="#"><i class="bi bi-file-earmark-excel me-1"></i>RVTools Import</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#"><i class="bi bi-plus-circle me-1"></i>Add IP</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid py-4 px-4">
+
+  <!-- Page Header -->
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <div>
+      <div class="d-flex align-items-center gap-2 mb-1">
+        <i class="bi bi-file-earmark-excel fs-4 text-success"></i>
+        <h4 class="mb-0 fw-semibold fw-mono">RVTools_20260520.xlsx</h4>
+      </div>
+      <div class="text-muted small">
+        <i class="bi bi-calendar3 me-1"></i>Imported May 20, 2026 at 09:15
+        &nbsp;&bull;&nbsp;
+        <i class="bi bi-person me-1"></i>Uploaded by: admin@corp.local
+      </div>
+      <nav aria-label="breadcrumb" class="mt-1">
+        <ol class="breadcrumb mb-0 small">
+          <li class="breadcrumb-item"><a href="#" class="text-decoration-none">RVTools Import</a></li>
+          <li class="breadcrumb-item active">RVTools_20260520.xlsx</li>
+        </ol>
+      </nav>
+    </div>
+    <div class="d-flex gap-2">
+      <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i>Back</a>
+    </div>
+  </div>
+
+  <!-- Stat Cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body text-center">
+          <div class="stat-number text-primary">81</div>
+          <div class="stat-label">VMs Found</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body text-center">
+          <div class="stat-number text-info">78</div>
+          <div class="stat-label">IPs Processed</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body text-center">
+          <div class="stat-number text-success">3</div>
+          <div class="stat-label">New Records</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body text-center">
+          <div class="stat-number text-warning">75</div>
+          <div class="stat-label">Updated</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body text-center">
+          <div class="mb-1"><span class="badge bg-success fs-6 px-3 py-2">Success</span></div>
+          <div class="stat-label">Import Status</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IPs from This Import -->
+  <div class="card border-0 shadow-sm">
+    <div class="card-header bg-dark text-white fw-semibold d-flex justify-content-between align-items-center">
+      <span>
+        <i class="bi bi-list-ul me-2"></i>IP Addresses from This Import
+        <span class="badge bg-secondary ms-1">78</span>
+      </span>
+      <div class="d-flex gap-2">
+        <input type="text" class="form-control form-control-sm" style="width:200px;" placeholder="Filter results...">
+      </div>
+    </div>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-sm table-hover mb-0">
+          <thead class="table-dark">
+            <tr>
+              <th>IP Address</th>
+              <th>VM Name</th>
+              <th>DNS Name</th>
+              <th>Operating System</th>
+              <th>vCenter</th>
+              <th>ESX Host</th>
+              <th class="text-center">Power State</th>
+              <th>Network</th>
+              <th class="text-center">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="fw-mono"><a href="#" class="text-decoration-none fw-semibold">10.10.0.10</a></td>
+              <td class="fw-mono small">web-prod-01</td>
+              <td class="fw-mono small text-muted">web-prod-01.corp.local</td>
+              <td class="small">Windows Server 2019</td>
+              <td class="fw-mono small">vcenter01.corp.local</td>
+              <td class="fw-mono small">esx-01.corp.local</td>
+              <td class="text-center"><span class="badge bg-success">poweredOn</span></td>
+              <td><span class="badge bg-primary bg-opacity-75 fw-mono" style="font-size:0.7rem;">10.10.0.0/24</span></td>
+              <td class="text-center"><span class="badge bg-secondary small">Updated</span></td>
+            </tr>
+            <tr>
+              <td class="fw-mono"><a href="#" class="text-decoration-none fw-semibold">10.10.0.11</a></td>
+              <td class="fw-mono small">web-prod-02</td>
+              <td class="fw-mono small text-muted">web-prod-02.corp.local</td>
+              <td class="small">Windows Server 2022</td>
+              <td class="fw-mono small">vcenter01.corp.local</td>
+              <td class="fw-mono small">esx-01.corp.local</td>
+              <td class="text-center"><span class="badge bg-success">poweredOn</span></td>
+              <td><span class="badge bg-primary bg-opacity-75 fw-mono" style="font-size:0.7rem;">10.10.0.0/24</span></td>
+              <td class="text-center"><span class="badge bg-secondary small">Updated</span></td>
+            </tr>
+            <tr>
+              <td class="fw-mono"><a href="#" class="text-decoration-none fw-semibold">10.10.0.25</a></td>
+              <td class="fw-mono small">app-prod-01</td>
+              <td class="fw-mono small text-muted">app-prod-01.corp.local</td>
+              <td class="small">Windows Server 2019</td>
+              <td class="fw-mono small">vcenter01.corp.local</td>
+              <td class="fw-mono small">esx-02.corp.local</td>
+              <td class="text-center"><span class="badge bg-success">poweredOn</span></td>
+              <td><span class="badge bg-primary bg-opacity-75 fw-mono" style="font-size:0.7rem;">10.10.0.0/24</span></td>
+              <td class="text-center"><span class="badge bg-secondary small">Updated</span></td>
+            </tr>
+            <tr>
+              <td class="fw-mono"><a href="#" class="text-decoration-none fw-semibold">10.10.0.100</a></td>
+              <td class="fw-mono small">backup-srv</td>
+              <td class="fw-mono small text-muted">backup-srv.corp.local</td>
+              <td class="small">Ubuntu 22.04</td>
+              <td class="fw-mono small">vcenter02.corp.local</td>
+              <td class="fw-mono small">esx-03.corp.local</td>
+              <td class="text-center"><span class="badge bg-secondary">poweredOff</span></td>
+              <td><span class="badge bg-primary bg-opacity-75 fw-mono" style="font-size:0.7rem;">10.10.0.0/24</span></td>
+              <td class="text-center"><span class="badge bg-secondary small">Updated</span></td>
+            </tr>
+            <tr class="table-success">
+              <td class="fw-mono"><a href="#" class="text-decoration-none fw-semibold">10.10.0.42</a></td>
+              <td class="fw-mono small">auth-srv-01</td>
+              <td class="fw-mono small text-muted">auth-srv-01.corp.local</td>
+              <td class="small">Windows Server 2022</td>
+              <td class="fw-mono small">vcenter01.corp.local</td>
+              <td class="fw-mono small">esx-01.corp.local</td>
+              <td class="text-center"><span class="badge bg-success">poweredOn</span></td>
+              <td><span class="badge bg-primary bg-opacity-75 fw-mono" style="font-size:0.7rem;">10.10.0.0/24</span></td>
+              <td class="text-center"><span class="badge bg-success small">New</span></td>
+            </tr>
+            <tr>
+              <td class="fw-mono"><a href="#" class="text-decoration-none fw-semibold">10.10.1.20</a></td>
+              <td class="fw-mono small">monitor-01</td>
+              <td class="fw-mono small text-muted">monitor-01.corp.local</td>
+              <td class="small">Ubuntu 20.04</td>
+              <td class="fw-mono small">vcenter01.corp.local</td>
+              <td class="fw-mono small">esx-02.corp.local</td>
+              <td class="text-center"><span class="badge bg-success">poweredOn</span></td>
+              <td><span class="badge bg-info bg-opacity-75 fw-mono text-dark" style="font-size:0.7rem;">10.10.1.0/24</span></td>
+              <td class="text-center"><span class="badge bg-secondary small">Updated</span></td>
+            </tr>
+            <tr>
+              <td class="fw-mono"><a href="#" class="text-decoration-none fw-semibold">172.16.0.20</a></td>
+              <td class="fw-mono small">dev-app-01</td>
+              <td class="fw-mono small text-muted">dev-app-01.dev.corp.local</td>
+              <td class="small">Rocky Linux 9</td>
+              <td class="fw-mono small">vcenter-dev.corp.local</td>
+              <td class="fw-mono small">esx-dev-01.corp.local</td>
+              <td class="text-center"><span class="badge bg-success">poweredOn</span></td>
+              <td><span class="badge bg-success bg-opacity-75 fw-mono" style="font-size:0.7rem;">172.16.0.0/22</span></td>
+              <td class="text-center"><span class="badge bg-secondary small">Updated</span></td>
+            </tr>
+            <tr>
+              <td class="fw-mono"><a href="#" class="text-decoration-none fw-semibold">172.16.1.15</a></td>
+              <td class="fw-mono small">qa-test-03</td>
+              <td class="fw-mono small text-muted">qa-test-03.dev.corp.local</td>
+              <td class="small">Windows 11</td>
+              <td class="fw-mono small">vcenter-dev.corp.local</td>
+              <td class="fw-mono small">esx-dev-02.corp.local</td>
+              <td class="text-center"><span class="badge bg-success">poweredOn</span></td>
+              <td><span class="badge bg-success bg-opacity-75 fw-mono" style="font-size:0.7rem;">172.16.0.0/22</span></td>
+              <td class="text-center"><span class="badge bg-secondary small">Updated</span></td>
+            </tr>
+            <tr>
+              <td class="fw-mono"><a href="#" class="text-decoration-none fw-semibold">192.168.100.5</a></td>
+              <td class="fw-mono small">proxy-01</td>
+              <td class="fw-mono small text-muted">proxy-01.dmz.corp.local</td>
+              <td class="small">Ubuntu 22.04</td>
+              <td class="fw-mono small">vcenter-dmz.corp.local</td>
+              <td class="fw-mono small">esx-dmz-01.corp.local</td>
+              <td class="text-center"><span class="badge bg-success">poweredOn</span></td>
+              <td><span class="badge bg-warning bg-opacity-75 fw-mono text-dark" style="font-size:0.7rem;">192.168.100.0/24</span></td>
+              <td class="text-center"><span class="badge bg-secondary small">Updated</span></td>
+            </tr>
+            <tr class="table-success">
+              <td class="fw-mono"><a href="#" class="text-decoration-none fw-semibold">192.168.100.12</a></td>
+              <td class="fw-mono small">waf-01</td>
+              <td class="fw-mono small text-muted">waf-01.dmz.corp.local</td>
+              <td class="small">Ubuntu 22.04</td>
+              <td class="fw-mono small">vcenter-dmz.corp.local</td>
+              <td class="fw-mono small">esx-dmz-01.corp.local</td>
+              <td class="text-center"><span class="badge bg-success">poweredOn</span></td>
+              <td><span class="badge bg-warning bg-opacity-75 fw-mono text-dark" style="font-size:0.7rem;">192.168.100.0/24</span></td>
+              <td class="text-center"><span class="badge bg-success small">New</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+      <span class="text-muted small">Showing 10 of 78 &mdash; <span class="text-success fw-semibold">3 new</span>, <span class="fw-semibold">75 updated</span></span>
+      <nav>
+        <ul class="pagination pagination-sm mb-0">
+          <li class="page-item disabled"><a class="page-link" href="#">&laquo;</a></li>
+          <li class="page-item active"><a class="page-link" href="#">1</a></li>
+          <li class="page-item"><a class="page-link" href="#">2</a></li>
+          <li class="page-item"><a class="page-link" href="#">3</a></li>
+          <li class="page-item disabled"><a class="page-link" href="#">...</a></li>
+          <li class="page-item"><a class="page-link" href="#">8</a></li>
+          <li class="page-item"><a class="page-link" href="#">&raquo;</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-secondary py-3 mt-4">
+  <div class="container-fluid px-4 text-center small">
+    IP Address Manager &mdash; RVTools Integration &mdash; 2026
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Networks — IP Address Manager</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    body { font-size: 0.9rem; background-color: #f8f9fa; }
+    .fw-mono { font-family: Consolas, monospace; }
+    .table th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    .table td { vertical-align: middle; }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand fw-semibold" href="#">
+      <i class="bi bi-hdd-network-fill me-2 text-primary"></i>IP Address Manager
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" href="#"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#"><i class="bi bi-hdd-network me-1"></i>IP Addresses</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="#"><i class="bi bi-router me-1"></i>Networks</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-success" href="#"><i class="bi bi-file-earmark-excel me-1"></i>RVTools Import</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#"><i class="bi bi-plus-circle me-1"></i>Add IP</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid py-4 px-4">
+
+  <!-- Page Header -->
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <div class="d-flex align-items-center">
+      <i class="bi bi-router fs-4 me-2 text-secondary"></i>
+      <div>
+        <h4 class="mb-0 fw-semibold">Networks</h4>
+        <small class="text-muted">4 networks configured</small>
+      </div>
+    </div>
+    <a href="#" class="btn btn-primary btn-sm"><i class="bi bi-plus-circle me-1"></i>Add Network</a>
+  </div>
+
+  <!-- Networks Table -->
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-sm table-hover mb-0">
+          <thead class="table-dark">
+            <tr>
+              <th>Network CIDR</th>
+              <th>Subnet Mask</th>
+              <th>Gateway</th>
+              <th class="text-center">VLAN</th>
+              <th>Description</th>
+              <th>Location / Site</th>
+              <th style="width:200px;">Utilization</th>
+              <th class="text-center">Status</th>
+              <th class="text-center" style="width:100px;">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+
+            <!-- Row 1: Production Servers -->
+            <tr>
+              <td>
+                <a href="#" class="text-decoration-none fw-mono fw-semibold">10.10.0.0/24</a>
+                <div class="text-muted small">Production Servers</div>
+              </td>
+              <td class="fw-mono small">255.255.255.0</td>
+              <td class="fw-mono small">10.10.0.1</td>
+              <td class="text-center"><span class="badge bg-secondary">10</span></td>
+              <td>Primary production server network hosting web, app, and database tiers.</td>
+              <td>
+                <div class="small">Data Center A</div>
+                <div class="text-muted small">Main Campus</div>
+              </td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="progress flex-grow-1" style="height:10px;">
+                    <div class="progress-bar bg-danger" style="width:74%" role="progressbar"></div>
+                  </div>
+                  <span class="small fw-semibold text-danger" style="min-width:40px;">74/254</span>
+                </div>
+                <div class="text-muted small mt-1">74% used</div>
+              </td>
+              <td class="text-center"><span class="badge bg-success">Active</span></td>
+              <td class="text-center">
+                <a href="#" class="btn btn-sm btn-outline-secondary py-0 px-1 me-1" title="View"><i class="bi bi-eye"></i></a>
+                <a href="#" class="btn btn-sm btn-outline-secondary py-0 px-1 me-1" title="Edit"><i class="bi bi-pencil"></i></a>
+                <a href="#" class="btn btn-sm btn-outline-danger py-0 px-1" title="Delete"><i class="bi bi-trash"></i></a>
+              </td>
+            </tr>
+
+            <!-- Row 2: Management -->
+            <tr>
+              <td>
+                <a href="#" class="text-decoration-none fw-mono fw-semibold">10.10.1.0/24</a>
+                <div class="text-muted small">Management</div>
+              </td>
+              <td class="fw-mono small">255.255.255.0</td>
+              <td class="fw-mono small">10.10.1.1</td>
+              <td class="text-center"><span class="badge bg-secondary">20</span></td>
+              <td>Out-of-band management network for servers, switches, and iDRAC/iLO.</td>
+              <td>
+                <div class="small">Data Center A</div>
+                <div class="text-muted small">Main Campus</div>
+              </td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="progress flex-grow-1" style="height:10px;">
+                    <div class="progress-bar bg-success" style="width:45%" role="progressbar"></div>
+                  </div>
+                  <span class="small fw-semibold text-success" style="min-width:40px;">45/254</span>
+                </div>
+                <div class="text-muted small mt-1">45% used</div>
+              </td>
+              <td class="text-center"><span class="badge bg-success">Active</span></td>
+              <td class="text-center">
+                <a href="#" class="btn btn-sm btn-outline-secondary py-0 px-1 me-1" title="View"><i class="bi bi-eye"></i></a>
+                <a href="#" class="btn btn-sm btn-outline-secondary py-0 px-1 me-1" title="Edit"><i class="bi bi-pencil"></i></a>
+                <a href="#" class="btn btn-sm btn-outline-danger py-0 px-1" title="Delete"><i class="bi bi-trash"></i></a>
+              </td>
+            </tr>
+
+            <!-- Row 3: Dev/Test -->
+            <tr>
+              <td>
+                <a href="#" class="text-decoration-none fw-mono fw-semibold">172.16.0.0/22</a>
+                <div class="text-muted small">Dev/Test</div>
+              </td>
+              <td class="fw-mono small">255.255.252.0</td>
+              <td class="fw-mono small">172.16.0.1</td>
+              <td class="text-center"><span class="badge bg-secondary">30</span></td>
+              <td>Development and test environment. /22 provides 1022 usable hosts across 4 subnets.</td>
+              <td>
+                <div class="small">Building B Lab</div>
+                <div class="text-muted small">Main Campus</div>
+              </td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="progress flex-grow-1" style="height:10px;">
+                    <div class="progress-bar bg-success" style="width:22%" role="progressbar"></div>
+                  </div>
+                  <span class="small fw-semibold text-success" style="min-width:50px;">22/1022</span>
+                </div>
+                <div class="text-muted small mt-1">22% used</div>
+              </td>
+              <td class="text-center"><span class="badge bg-success">Active</span></td>
+              <td class="text-center">
+                <a href="#" class="btn btn-sm btn-outline-secondary py-0 px-1 me-1" title="View"><i class="bi bi-eye"></i></a>
+                <a href="#" class="btn btn-sm btn-outline-secondary py-0 px-1 me-1" title="Edit"><i class="bi bi-pencil"></i></a>
+                <a href="#" class="btn btn-sm btn-outline-danger py-0 px-1" title="Delete"><i class="bi bi-trash"></i></a>
+              </td>
+            </tr>
+
+            <!-- Row 4: DMZ -->
+            <tr>
+              <td>
+                <a href="#" class="text-decoration-none fw-mono fw-semibold">192.168.100.0/24</a>
+                <div class="text-muted small">DMZ</div>
+              </td>
+              <td class="fw-mono small">255.255.255.0</td>
+              <td class="fw-mono small">192.168.100.1</td>
+              <td class="text-center"><span class="badge bg-secondary">50</span></td>
+              <td>Demilitarized zone for internet-facing services, proxies, and reverse proxies.</td>
+              <td>
+                <div class="small">Data Center A / Perimeter</div>
+                <div class="text-muted small">Main Campus</div>
+              </td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="progress flex-grow-1" style="height:10px;">
+                    <div class="progress-bar bg-warning" style="width:60%" role="progressbar"></div>
+                  </div>
+                  <span class="small fw-semibold text-warning" style="min-width:40px;">60/254</span>
+                </div>
+                <div class="text-muted small mt-1">60% used</div>
+              </td>
+              <td class="text-center"><span class="badge bg-success">Active</span></td>
+              <td class="text-center">
+                <a href="#" class="btn btn-sm btn-outline-secondary py-0 px-1 me-1" title="View"><i class="bi bi-eye"></i></a>
+                <a href="#" class="btn btn-sm btn-outline-secondary py-0 px-1 me-1" title="Edit"><i class="bi bi-pencil"></i></a>
+                <a href="#" class="btn btn-sm btn-outline-danger py-0 px-1" title="Delete"><i class="bi bi-trash"></i></a>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card-footer bg-transparent text-muted small">
+      4 networks &mdash; Total usable IPs: 1,784 &mdash; Total assigned: 201
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-secondary py-3 mt-4">
+  <div class="container-fluid px-4 text-center small">
+    IP Address Manager &mdash; RVTools Integration &mdash; 2026
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -9,19 +9,22 @@
   <style>
     body { font-size: 0.9rem; background-color: #f8f9fa; }
     .fw-mono { font-family: Consolas, monospace; }
-    .table td, .table th { vertical-align: middle; }
+    .table th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    .table td { vertical-align: middle; }
   </style>
 </head>
 <body>
 
 <!-- Navbar -->
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-  <div class="container-fluid">
-    <a class="navbar-brand fw-bold" href="#"><i class="bi bi-hdd-network-fill me-2 text-primary"></i>IP Address Manager</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand fw-semibold" href="#">
+      <i class="bi bi-hdd-network-fill me-2 text-primary"></i>IP Address Manager
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
       <span class="navbar-toggler-icon"></span>
     </button>
-    <div class="collapse navbar-collapse" id="navbarMain">
+    <div class="collapse navbar-collapse" id="mainNav">
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
         <li class="nav-item">
           <a class="nav-link" href="#"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a>
@@ -39,19 +42,20 @@
           <a class="nav-link" href="#"><i class="bi bi-plus-circle me-1"></i>Add IP</a>
         </li>
       </ul>
-      <span class="navbar-text text-secondary small">admin@corp.local</span>
     </div>
   </div>
 </nav>
 
-<!-- Main Content -->
 <div class="container-fluid py-4 px-4">
 
-  <!-- Header -->
-  <div class="d-flex align-items-center justify-content-between mb-3">
-    <div>
-      <h4 class="mb-0 fw-bold"><i class="bi bi-hdd-network me-2 text-primary"></i>IP Addresses</h4>
-      <span class="text-muted small">127 records found</span>
+  <!-- Page Header -->
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <div class="d-flex align-items-center">
+      <i class="bi bi-hdd-network fs-4 me-2 text-secondary"></i>
+      <div>
+        <h4 class="mb-0 fw-semibold">IP Addresses</h4>
+        <small class="text-muted">127 records found</small>
+      </div>
     </div>
     <div class="d-flex gap-2">
       <a href="#" class="btn btn-primary btn-sm"><i class="bi bi-plus-circle me-1"></i>Add IP</a>
@@ -63,15 +67,15 @@
   <div class="card border-0 shadow-sm mb-3">
     <div class="card-body py-3">
       <div class="row g-2 align-items-end">
-        <div class="col-md-3">
-          <label class="form-label small fw-semibold mb-1">Search</label>
+        <div class="col-md-4">
+          <label class="form-label small text-muted mb-1">Search</label>
           <div class="input-group input-group-sm">
-            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
             <input type="text" class="form-control" placeholder="IP, hostname, DNS, MAC, assigned to...">
           </div>
         </div>
         <div class="col-md-2">
-          <label class="form-label small fw-semibold mb-1">Network</label>
+          <label class="form-label small text-muted mb-1">Network</label>
           <select class="form-select form-select-sm">
             <option value="">All Networks</option>
             <option>10.10.0.0/24 — Production</option>
@@ -81,7 +85,7 @@
           </select>
         </div>
         <div class="col-md-2">
-          <label class="form-label small fw-semibold mb-1">Status</label>
+          <label class="form-label small text-muted mb-1">Status</label>
           <select class="form-select form-select-sm">
             <option value="">All Statuses</option>
             <option>Assigned</option>
@@ -90,7 +94,7 @@
           </select>
         </div>
         <div class="col-md-2">
-          <label class="form-label small fw-semibold mb-1">Device Type</label>
+          <label class="form-label small text-muted mb-1">Device Type</label>
           <select class="form-select form-select-sm">
             <option value="">All Types</option>
             <option>VirtualMachine</option>
@@ -100,23 +104,23 @@
             <option>Other</option>
           </select>
         </div>
-        <div class="col-md-auto">
-          <button class="btn btn-primary btn-sm me-1"><i class="bi bi-search me-1"></i>Search</button>
-          <button class="btn btn-outline-secondary btn-sm"><i class="bi bi-x-circle me-1"></i>Clear</button>
+        <div class="col-md-2 d-flex gap-2">
+          <button class="btn btn-primary btn-sm flex-fill"><i class="bi bi-search me-1"></i>Search</button>
+          <button class="btn btn-outline-secondary btn-sm"><i class="bi bi-x-lg"></i></button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Table -->
+  <!-- IP Table -->
   <div class="card border-0 shadow-sm">
     <div class="card-body p-0">
       <div class="table-responsive">
         <table class="table table-sm table-hover mb-0">
           <thead class="table-dark">
             <tr>
-              <th class="fw-mono">IP Address</th>
-              <th>Hostname / DNS Name</th>
+              <th style="width:110px;">IP Address</th>
+              <th>Hostname / DNS</th>
               <th>Network</th>
               <th>Status</th>
               <th>Device Type</th>
@@ -124,218 +128,218 @@
               <th>OS / vCenter</th>
               <th>Source</th>
               <th>Last Seen</th>
-              <th style="width:80px">Actions</th>
+              <th style="width:80px;" class="text-center">Actions</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td class="fw-mono"><a href="#" class="text-decoration-none">10.10.0.10</a></td>
+              <td class="fw-mono"><a href="#" class="text-decoration-none fw-semibold">10.10.0.10</a></td>
               <td>
                 <div class="fw-semibold">web-prod-01</div>
-                <div class="text-muted small">web-prod-01.corp.local</div>
+                <div class="text-muted small fw-mono">web-prod-01.corp.local</div>
               </td>
-              <td><span class="badge bg-primary bg-opacity-75">Production</span></td>
+              <td><span class="badge bg-primary bg-opacity-75 fw-mono" style="font-size:0.7rem;">10.10.0.0/24</span></td>
               <td><span class="badge bg-success">Assigned</span></td>
-              <td><i class="bi bi-pc-display text-warning me-1"></i>VirtualMachine</td>
+              <td><i class="bi bi-display text-primary me-1"></i>VirtualMachine</td>
               <td>Web Team</td>
               <td>
                 <div class="small">Windows Server 2019</div>
-                <div class="text-muted small">vcenter01.corp.local</div>
+                <div class="text-muted small fw-mono">vcenter01.corp.local</div>
               </td>
-              <td><span class="badge bg-success bg-opacity-75">RVTools</span></td>
-              <td class="small text-muted">05/20/2026</td>
-              <td>
-                <a href="#" class="btn btn-outline-secondary btn-sm py-0 px-1 me-1" title="Edit"><i class="bi bi-pencil"></i></a>
-                <a href="#" class="btn btn-outline-danger btn-sm py-0 px-1" title="Delete"><i class="bi bi-trash"></i></a>
+              <td><span class="badge bg-success text-white">RVTools</span></td>
+              <td class="text-muted small">05/20/2026</td>
+              <td class="text-center">
+                <a href="#" class="btn btn-sm btn-outline-secondary py-0 px-1 me-1"><i class="bi bi-pencil"></i></a>
+                <a href="#" class="btn btn-sm btn-outline-danger py-0 px-1"><i class="bi bi-trash"></i></a>
               </td>
             </tr>
             <tr>
-              <td class="fw-mono"><a href="#" class="text-decoration-none">10.10.0.11</a></td>
+              <td class="fw-mono"><a href="#" class="text-decoration-none fw-semibold">10.10.0.11</a></td>
               <td>
                 <div class="fw-semibold">web-prod-02</div>
-                <div class="text-muted small">web-prod-02.corp.local</div>
+                <div class="text-muted small fw-mono">web-prod-02.corp.local</div>
               </td>
-              <td><span class="badge bg-primary bg-opacity-75">Production</span></td>
+              <td><span class="badge bg-primary bg-opacity-75 fw-mono" style="font-size:0.7rem;">10.10.0.0/24</span></td>
               <td><span class="badge bg-success">Assigned</span></td>
-              <td><i class="bi bi-pc-display text-warning me-1"></i>VirtualMachine</td>
+              <td><i class="bi bi-display text-primary me-1"></i>VirtualMachine</td>
               <td>Web Team</td>
               <td>
                 <div class="small">Windows Server 2022</div>
-                <div class="text-muted small">vcenter01.corp.local</div>
+                <div class="text-muted small fw-mono">vcenter01.corp.local</div>
               </td>
-              <td><span class="badge bg-success bg-opacity-75">RVTools</span></td>
-              <td class="small text-muted">05/20/2026</td>
-              <td>
-                <a href="#" class="btn btn-outline-secondary btn-sm py-0 px-1 me-1" title="Edit"><i class="bi bi-pencil"></i></a>
-                <a href="#" class="btn btn-outline-danger btn-sm py-0 px-1" title="Delete"><i class="bi bi-trash"></i></a>
+              <td><span class="badge bg-success text-white">RVTools</span></td>
+              <td class="text-muted small">05/20/2026</td>
+              <td class="text-center">
+                <a href="#" class="btn btn-sm btn-outline-secondary py-0 px-1 me-1"><i class="bi bi-pencil"></i></a>
+                <a href="#" class="btn btn-sm btn-outline-danger py-0 px-1"><i class="bi bi-trash"></i></a>
               </td>
             </tr>
             <tr>
-              <td class="fw-mono"><a href="#" class="text-decoration-none">10.10.0.50</a></td>
+              <td class="fw-mono"><a href="#" class="text-decoration-none fw-semibold">10.10.0.50</a></td>
               <td>
                 <div class="fw-semibold">sql-prod-01</div>
-                <div class="text-muted small">sql-prod-01.corp.local</div>
+                <div class="text-muted small fw-mono">sql-prod-01.corp.local</div>
               </td>
-              <td><span class="badge bg-primary bg-opacity-75">Production</span></td>
+              <td><span class="badge bg-primary bg-opacity-75 fw-mono" style="font-size:0.7rem;">10.10.0.0/24</span></td>
               <td><span class="badge bg-success">Assigned</span></td>
-              <td><i class="bi bi-server text-primary me-1"></i>PhysicalServer</td>
-              <td>Database Team</td>
+              <td><i class="bi bi-server text-danger me-1"></i>PhysicalServer</td>
+              <td>DB Team</td>
               <td>
                 <div class="small">Windows Server 2019</div>
-                <div class="text-muted small">&mdash;</div>
+                <div class="text-muted small">—</div>
               </td>
-              <td><span class="badge bg-primary bg-opacity-75">Manual</span></td>
-              <td class="small text-muted">05/15/2026</td>
-              <td>
-                <a href="#" class="btn btn-outline-secondary btn-sm py-0 px-1 me-1" title="Edit"><i class="bi bi-pencil"></i></a>
-                <a href="#" class="btn btn-outline-danger btn-sm py-0 px-1" title="Delete"><i class="bi bi-trash"></i></a>
+              <td><span class="badge bg-primary text-white">Manual</span></td>
+              <td class="text-muted small">05/18/2026</td>
+              <td class="text-center">
+                <a href="#" class="btn btn-sm btn-outline-secondary py-0 px-1 me-1"><i class="bi bi-pencil"></i></a>
+                <a href="#" class="btn btn-sm btn-outline-danger py-0 px-1"><i class="bi bi-trash"></i></a>
               </td>
             </tr>
             <tr>
-              <td class="fw-mono"><a href="#" class="text-decoration-none">10.10.0.100</a></td>
+              <td class="fw-mono"><a href="#" class="text-decoration-none fw-semibold">10.10.0.100</a></td>
               <td>
                 <div class="fw-semibold">backup-srv</div>
-                <div class="text-muted small">backup-srv.corp.local</div>
+                <div class="text-muted small fw-mono">backup-srv.corp.local</div>
               </td>
-              <td><span class="badge bg-primary bg-opacity-75">Production</span></td>
-              <td><span class="badge bg-warning text-dark">Assigned</span></td>
-              <td><i class="bi bi-pc-display text-warning me-1"></i>VirtualMachine</td>
+              <td><span class="badge bg-primary bg-opacity-75 fw-mono" style="font-size:0.7rem;">10.10.0.0/24</span></td>
+              <td><span class="badge bg-secondary">Assigned</span></td>
+              <td><i class="bi bi-display text-primary me-1"></i>VirtualMachine</td>
               <td>Infra Team</td>
               <td>
-                <div class="small">Ubuntu 22.04 LTS</div>
-                <div class="text-muted small">vcenter01.corp.local</div>
+                <div class="small">Ubuntu 22.04</div>
+                <div class="text-muted small fw-mono">vcenter02.corp.local</div>
               </td>
-              <td><span class="badge bg-success bg-opacity-75">RVTools</span></td>
-              <td class="small text-muted">05/20/2026</td>
-              <td>
-                <a href="#" class="btn btn-outline-secondary btn-sm py-0 px-1 me-1" title="Edit"><i class="bi bi-pencil"></i></a>
-                <a href="#" class="btn btn-outline-danger btn-sm py-0 px-1" title="Delete"><i class="bi bi-trash"></i></a>
+              <td><span class="badge bg-success text-white">RVTools</span></td>
+              <td class="text-muted small">05/20/2026</td>
+              <td class="text-center">
+                <a href="#" class="btn btn-sm btn-outline-secondary py-0 px-1 me-1"><i class="bi bi-pencil"></i></a>
+                <a href="#" class="btn btn-sm btn-outline-danger py-0 px-1"><i class="bi bi-trash"></i></a>
               </td>
             </tr>
             <tr>
-              <td class="fw-mono"><a href="#" class="text-decoration-none">10.10.1.5</a></td>
+              <td class="fw-mono"><a href="#" class="text-decoration-none fw-semibold">10.10.1.5</a></td>
               <td>
                 <div class="fw-semibold">mgmt-switch-01</div>
-                <div class="text-muted small">mgmt-sw01.corp.local</div>
+                <div class="text-muted small fw-mono">mgmt-sw-01.corp.local</div>
               </td>
-              <td><span class="badge bg-secondary">Management</span></td>
+              <td><span class="badge bg-info bg-opacity-75 fw-mono text-dark" style="font-size:0.7rem;">10.10.1.0/24</span></td>
               <td><span class="badge bg-success">Assigned</span></td>
-              <td><i class="bi bi-router text-info me-1"></i>NetworkDevice</td>
-              <td>Net Ops</td>
+              <td><i class="bi bi-router text-success me-1"></i>NetworkDevice</td>
+              <td>Network Team</td>
               <td>
                 <div class="small">Cisco IOS 15.2</div>
-                <div class="text-muted small">&mdash;</div>
+                <div class="text-muted small">—</div>
               </td>
-              <td><span class="badge bg-primary bg-opacity-75">Manual</span></td>
-              <td class="small text-muted">04/02/2026</td>
-              <td>
-                <a href="#" class="btn btn-outline-secondary btn-sm py-0 px-1 me-1" title="Edit"><i class="bi bi-pencil"></i></a>
-                <a href="#" class="btn btn-outline-danger btn-sm py-0 px-1" title="Delete"><i class="bi bi-trash"></i></a>
-              </td>
-            </tr>
-            <tr>
-              <td class="fw-mono"><a href="#" class="text-decoration-none">10.10.1.10</a></td>
-              <td>
-                <div class="fw-semibold">mgmt-fw-01</div>
-                <div class="text-muted small">mgmt-fw01.corp.local</div>
-              </td>
-              <td><span class="badge bg-secondary">Management</span></td>
-              <td><span class="badge bg-success">Assigned</span></td>
-              <td><i class="bi bi-router text-info me-1"></i>NetworkDevice</td>
-              <td>Net Ops</td>
-              <td>
-                <div class="small">Palo Alto PAN-OS</div>
-                <div class="text-muted small">&mdash;</div>
-              </td>
-              <td><span class="badge bg-primary bg-opacity-75">Manual</span></td>
-              <td class="small text-muted">03/15/2026</td>
-              <td>
-                <a href="#" class="btn btn-outline-secondary btn-sm py-0 px-1 me-1" title="Edit"><i class="bi bi-pencil"></i></a>
-                <a href="#" class="btn btn-outline-danger btn-sm py-0 px-1" title="Delete"><i class="bi bi-trash"></i></a>
+              <td><span class="badge bg-primary text-white">Manual</span></td>
+              <td class="text-muted small">05/10/2026</td>
+              <td class="text-center">
+                <a href="#" class="btn btn-sm btn-outline-secondary py-0 px-1 me-1"><i class="bi bi-pencil"></i></a>
+                <a href="#" class="btn btn-sm btn-outline-danger py-0 px-1"><i class="bi bi-trash"></i></a>
               </td>
             </tr>
             <tr>
-              <td class="fw-mono"><a href="#" class="text-decoration-none">172.16.0.20</a></td>
+              <td class="fw-mono"><a href="#" class="text-decoration-none fw-semibold">172.16.0.20</a></td>
               <td>
                 <div class="fw-semibold">dev-app-01</div>
-                <div class="text-muted small">dev-app-01.dev.local</div>
+                <div class="text-muted small fw-mono">dev-app-01.dev.corp.local</div>
               </td>
-              <td><span class="badge bg-info text-dark bg-opacity-75">Dev/Test</span></td>
+              <td><span class="badge bg-success bg-opacity-75 fw-mono" style="font-size:0.7rem;">172.16.0.0/22</span></td>
               <td><span class="badge bg-success">Assigned</span></td>
-              <td><i class="bi bi-pc-display text-warning me-1"></i>VirtualMachine</td>
+              <td><i class="bi bi-display text-primary me-1"></i>VirtualMachine</td>
               <td>Dev Team</td>
               <td>
-                <div class="small">Red Hat Enterprise 8</div>
-                <div class="text-muted small">vcenter02.corp.local</div>
+                <div class="small">Rocky Linux 9</div>
+                <div class="text-muted small fw-mono">vcenter-dev.corp.local</div>
               </td>
-              <td><span class="badge bg-success bg-opacity-75">RVTools</span></td>
-              <td class="small text-muted">05/20/2026</td>
-              <td>
-                <a href="#" class="btn btn-outline-secondary btn-sm py-0 px-1 me-1" title="Edit"><i class="bi bi-pencil"></i></a>
-                <a href="#" class="btn btn-outline-danger btn-sm py-0 px-1" title="Delete"><i class="bi bi-trash"></i></a>
+              <td><span class="badge bg-success text-white">RVTools</span></td>
+              <td class="text-muted small">05/20/2026</td>
+              <td class="text-center">
+                <a href="#" class="btn btn-sm btn-outline-secondary py-0 px-1 me-1"><i class="bi bi-pencil"></i></a>
+                <a href="#" class="btn btn-sm btn-outline-danger py-0 px-1"><i class="bi bi-trash"></i></a>
               </td>
             </tr>
             <tr>
-              <td class="fw-mono"><a href="#" class="text-decoration-none">172.16.0.21</a></td>
-              <td>
-                <div class="fw-semibold">dev-db-01</div>
-                <div class="text-muted small">dev-db-01.dev.local</div>
-              </td>
-              <td><span class="badge bg-info text-dark bg-opacity-75">Dev/Test</span></td>
-              <td><span class="badge bg-success">Assigned</span></td>
-              <td><i class="bi bi-pc-display text-warning me-1"></i>VirtualMachine</td>
-              <td>Dev Team</td>
-              <td>
-                <div class="small">Windows Server 2019</div>
-                <div class="text-muted small">vcenter02.corp.local</div>
-              </td>
-              <td><span class="badge bg-success bg-opacity-75">RVTools</span></td>
-              <td class="small text-muted">05/20/2026</td>
-              <td>
-                <a href="#" class="btn btn-outline-secondary btn-sm py-0 px-1 me-1" title="Edit"><i class="bi bi-pencil"></i></a>
-                <a href="#" class="btn btn-outline-danger btn-sm py-0 px-1" title="Delete"><i class="bi bi-trash"></i></a>
-              </td>
-            </tr>
-            <tr>
-              <td class="fw-mono"><a href="#" class="text-decoration-none">192.168.100.5</a></td>
+              <td class="fw-mono"><a href="#" class="text-decoration-none fw-semibold">192.168.100.5</a></td>
               <td>
                 <div class="fw-semibold">proxy-01</div>
-                <div class="text-muted small">proxy-01.dmz.corp.local</div>
+                <div class="text-muted small fw-mono">proxy-01.dmz.corp.local</div>
               </td>
-              <td><span class="badge bg-warning text-dark bg-opacity-75">DMZ</span></td>
+              <td><span class="badge bg-warning bg-opacity-75 fw-mono text-dark" style="font-size:0.7rem;">192.168.100.0/24</span></td>
               <td><span class="badge bg-success">Assigned</span></td>
-              <td><i class="bi bi-pc-display text-warning me-1"></i>VirtualMachine</td>
+              <td><i class="bi bi-display text-primary me-1"></i>VirtualMachine</td>
               <td>Security Team</td>
               <td>
-                <div class="small">Ubuntu 22.04 LTS</div>
-                <div class="text-muted small">vcenter01.corp.local</div>
+                <div class="small">Ubuntu 22.04</div>
+                <div class="text-muted small fw-mono">vcenter-dmz.corp.local</div>
               </td>
-              <td><span class="badge bg-success bg-opacity-75">RVTools</span></td>
-              <td class="small text-muted">05/20/2026</td>
-              <td>
-                <a href="#" class="btn btn-outline-secondary btn-sm py-0 px-1 me-1" title="Edit"><i class="bi bi-pencil"></i></a>
-                <a href="#" class="btn btn-outline-danger btn-sm py-0 px-1" title="Delete"><i class="bi bi-trash"></i></a>
+              <td><span class="badge bg-success text-white">RVTools</span></td>
+              <td class="text-muted small">05/20/2026</td>
+              <td class="text-center">
+                <a href="#" class="btn btn-sm btn-outline-secondary py-0 px-1 me-1"><i class="bi bi-pencil"></i></a>
+                <a href="#" class="btn btn-sm btn-outline-danger py-0 px-1"><i class="bi bi-trash"></i></a>
               </td>
             </tr>
             <tr>
-              <td class="fw-mono"><a href="#" class="text-decoration-none">10.10.0.20</a></td>
+              <td class="fw-mono"><a href="#" class="text-decoration-none fw-semibold">10.10.0.25</a></td>
               <td>
                 <div class="fw-semibold">app-prod-01</div>
-                <div class="text-muted small">app-prod-01.corp.local</div>
+                <div class="text-muted small fw-mono">app-prod-01.corp.local</div>
               </td>
-              <td><span class="badge bg-primary bg-opacity-75">Production</span></td>
+              <td><span class="badge bg-primary bg-opacity-75 fw-mono" style="font-size:0.7rem;">10.10.0.0/24</span></td>
               <td><span class="badge bg-success">Assigned</span></td>
-              <td><i class="bi bi-pc-display text-warning me-1"></i>VirtualMachine</td>
+              <td><i class="bi bi-display text-primary me-1"></i>VirtualMachine</td>
               <td>App Team</td>
               <td>
-                <div class="small">Windows Server 2022</div>
-                <div class="text-muted small">vcenter01.corp.local</div>
+                <div class="small">Windows Server 2019</div>
+                <div class="text-muted small fw-mono">vcenter01.corp.local</div>
               </td>
-              <td><span class="badge bg-success bg-opacity-75">RVTools</span></td>
-              <td class="small text-muted">05/20/2026</td>
+              <td><span class="badge bg-success text-white">RVTools</span></td>
+              <td class="text-muted small">05/20/2026</td>
+              <td class="text-center">
+                <a href="#" class="btn btn-sm btn-outline-secondary py-0 px-1 me-1"><i class="bi bi-pencil"></i></a>
+                <a href="#" class="btn btn-sm btn-outline-danger py-0 px-1"><i class="bi bi-trash"></i></a>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-mono"><a href="#" class="text-decoration-none fw-semibold">10.10.1.20</a></td>
               <td>
-                <a href="#" class="btn btn-outline-secondary btn-sm py-0 px-1 me-1" title="Edit"><i class="bi bi-pencil"></i></a>
-                <a href="#" class="btn btn-outline-danger btn-sm py-0 px-1" title="Delete"><i class="bi bi-trash"></i></a>
+                <div class="fw-semibold">monitor-01</div>
+                <div class="text-muted small fw-mono">monitor-01.corp.local</div>
+              </td>
+              <td><span class="badge bg-info bg-opacity-75 fw-mono text-dark" style="font-size:0.7rem;">10.10.1.0/24</span></td>
+              <td><span class="badge bg-success">Assigned</span></td>
+              <td><i class="bi bi-display text-primary me-1"></i>VirtualMachine</td>
+              <td>Infra Team</td>
+              <td>
+                <div class="small">Ubuntu 20.04</div>
+                <div class="text-muted small fw-mono">vcenter01.corp.local</div>
+              </td>
+              <td><span class="badge bg-success text-white">RVTools</span></td>
+              <td class="text-muted small">05/20/2026</td>
+              <td class="text-center">
+                <a href="#" class="btn btn-sm btn-outline-secondary py-0 px-1 me-1"><i class="bi bi-pencil"></i></a>
+                <a href="#" class="btn btn-sm btn-outline-danger py-0 px-1"><i class="bi bi-trash"></i></a>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-mono"><a href="#" class="text-decoration-none fw-semibold">172.16.1.15</a></td>
+              <td>
+                <div class="fw-semibold">qa-test-03</div>
+                <div class="text-muted small fw-mono">qa-test-03.dev.corp.local</div>
+              </td>
+              <td><span class="badge bg-success bg-opacity-75 fw-mono" style="font-size:0.7rem;">172.16.0.0/22</span></td>
+              <td><span class="badge bg-warning text-dark">Reserved</span></td>
+              <td><i class="bi bi-display text-primary me-1"></i>VirtualMachine</td>
+              <td>QA Team</td>
+              <td>
+                <div class="small">Windows 11</div>
+                <div class="text-muted small fw-mono">vcenter-dev.corp.local</div>
+              </td>
+              <td><span class="badge bg-success text-white">RVTools</span></td>
+              <td class="text-muted small">05/13/2026</td>
+              <td class="text-center">
+                <a href="#" class="btn btn-sm btn-outline-secondary py-0 px-1 me-1"><i class="bi bi-pencil"></i></a>
+                <a href="#" class="btn btn-sm btn-outline-danger py-0 px-1"><i class="bi bi-trash"></i></a>
               </td>
             </tr>
           </tbody>
@@ -344,8 +348,8 @@
     </div>
 
     <!-- Pagination -->
-    <div class="card-footer bg-transparent d-flex align-items-center justify-content-between">
-      <div class="text-muted small">Showing 1–10 of 127</div>
+    <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+      <span class="text-muted small">Showing 1–10 of 127</span>
       <nav>
         <ul class="pagination pagination-sm mb-0">
           <li class="page-item disabled"><a class="page-link" href="#">&laquo;</a></li>
@@ -363,8 +367,10 @@
 </div>
 
 <!-- Footer -->
-<footer class="bg-dark text-secondary text-center py-3 mt-4 small">
-  IP Address Manager &mdash; RVTools Integration &mdash; 2026
+<footer class="bg-dark text-secondary py-3 mt-4">
+  <div class="container-fluid px-4 text-center small">
+    IP Address Manager &mdash; RVTools Integration &mdash; 2026
+  </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Network — IP Address Manager</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    body { font-size: 0.9rem; background-color: #f8f9fa; }
+    .fw-mono { font-family: Consolas, monospace; }
+    .section-header {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #6c757d;
+      border-bottom: 1px solid #dee2e6;
+      padding-bottom: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .cidr-preview {
+      background: #f1f3f5;
+      border: 1px solid #dee2e6;
+      border-radius: 6px;
+      padding: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand fw-semibold" href="#">
+      <i class="bi bi-hdd-network-fill me-2 text-primary"></i>IP Address Manager
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" href="#"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#"><i class="bi bi-hdd-network me-1"></i>IP Addresses</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="#"><i class="bi bi-router me-1"></i>Networks</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-success" href="#"><i class="bi bi-file-earmark-excel me-1"></i>RVTools Import</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#"><i class="bi bi-plus-circle me-1"></i>Add IP</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid py-4 px-4">
+
+  <!-- Page Header -->
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <div class="d-flex align-items-center">
+      <i class="bi bi-router fs-4 me-2 text-secondary"></i>
+      <div>
+        <h4 class="mb-0 fw-semibold">Add Network</h4>
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-0 small">
+            <li class="breadcrumb-item"><a href="#" class="text-decoration-none">Networks</a></li>
+            <li class="breadcrumb-item active">Add Network</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+    <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i>Back</a>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-xl-8">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <form>
+
+            <!-- Network Addressing -->
+            <div class="section-header"><i class="bi bi-router me-2"></i>Network Addressing</div>
+            <div class="row g-3 mb-4">
+              <div class="col-md-5">
+                <label class="form-label fw-semibold">Network Address <span class="text-danger">*</span></label>
+                <input type="text" class="form-control fw-mono" placeholder="e.g. 10.10.2.0" value="">
+                <div class="form-text">Enter the base network address (host bits will be zeroed).</div>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label fw-semibold">CIDR Prefix <span class="text-danger">*</span></label>
+                <select class="form-select fw-mono">
+                  <option value="">/— Select CIDR —</option>
+                  <option>/8</option>
+                  <option>/16</option>
+                  <option>/20</option>
+                  <option>/21</option>
+                  <option>/22</option>
+                  <option>/23</option>
+                  <option selected>/24</option>
+                  <option>/25</option>
+                  <option>/26</option>
+                  <option>/27</option>
+                  <option>/28</option>
+                  <option>/29</option>
+                  <option>/30</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Gateway</label>
+                <input type="text" class="form-control fw-mono" placeholder="e.g. 10.10.2.1">
+              </div>
+            </div>
+
+            <!-- Computed Preview -->
+            <div class="cidr-preview mb-4">
+              <div class="row g-2 text-center small">
+                <div class="col-3">
+                  <div class="text-muted">Subnet Mask</div>
+                  <div class="fw-mono fw-semibold">255.255.255.0</div>
+                </div>
+                <div class="col-3">
+                  <div class="text-muted">Usable Hosts</div>
+                  <div class="fw-semibold">254</div>
+                </div>
+                <div class="col-3">
+                  <div class="text-muted">First Host</div>
+                  <div class="fw-mono fw-semibold text-muted">&mdash;</div>
+                </div>
+                <div class="col-3">
+                  <div class="text-muted">Last Host</div>
+                  <div class="fw-mono fw-semibold text-muted">&mdash;</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Details -->
+            <div class="section-header"><i class="bi bi-card-text me-2"></i>Network Details</div>
+            <div class="row g-3 mb-4">
+              <div class="col-md-8">
+                <label class="form-label fw-semibold">Description</label>
+                <input type="text" class="form-control" placeholder="e.g. Secondary production server segment">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">VLAN ID</label>
+                <input type="number" class="form-control fw-mono" placeholder="e.g. 60" min="1" max="4094">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Site</label>
+                <input type="text" class="form-control" placeholder="e.g. Main Campus">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Location</label>
+                <input type="text" class="form-control" placeholder="e.g. Data Center A">
+              </div>
+              <div class="col-12">
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="activeSwitch" checked>
+                  <label class="form-check-label fw-semibold" for="activeSwitch">
+                    Active
+                    <span class="text-muted fw-normal small ms-1">— uncheck to mark this network as inactive</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Notes -->
+            <div class="section-header"><i class="bi bi-sticky me-2"></i>Notes</div>
+            <div class="mb-4">
+              <textarea class="form-control" rows="3" placeholder="Optional notes about this network (purpose, ownership, restrictions)..."></textarea>
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-success">
+                <i class="bi bi-check-circle me-1"></i>Save Network
+              </button>
+              <a href="#" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-secondary py-3 mt-4">
+  <div class="container-fluid px-4 text-center small">
+    IP Address Manager &mdash; RVTools Integration &mdash; 2026
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

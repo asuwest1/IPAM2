@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add IP Address — IP Address Manager</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    body { font-size: 0.9rem; background-color: #f8f9fa; }
+    .fw-mono { font-family: Consolas, monospace; }
+    .section-header {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #6c757d;
+      border-bottom: 1px solid #dee2e6;
+      padding-bottom: 0.4rem;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand fw-semibold" href="#">
+      <i class="bi bi-hdd-network-fill me-2 text-primary"></i>IP Address Manager
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" href="#"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#"><i class="bi bi-hdd-network me-1"></i>IP Addresses</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#"><i class="bi bi-router me-1"></i>Networks</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-success" href="#"><i class="bi bi-file-earmark-excel me-1"></i>RVTools Import</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="#"><i class="bi bi-plus-circle me-1"></i>Add IP</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid py-4 px-4">
+
+  <!-- Page Header -->
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <div class="d-flex align-items-center">
+      <i class="bi bi-plus-circle fs-4 me-2 text-secondary"></i>
+      <h4 class="mb-0 fw-semibold">Add IP Address</h4>
+    </div>
+    <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i>Back</a>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-xl-9">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <form>
+
+            <!-- Network Identity -->
+            <div class="section-header"><i class="bi bi-hdd-network me-2"></i>Network Identity</div>
+            <div class="row g-3 mb-4">
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">IP Address <span class="text-danger">*</span></label>
+                <input type="text" class="form-control fw-mono" placeholder="e.g. 10.10.0.50">
+                <div class="form-text">Must be within the selected network.</div>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Network <span class="text-danger">*</span></label>
+                <select class="form-select">
+                  <option value="">— Select Network —</option>
+                  <option>10.10.0.0/24 — Production Servers (VLAN 10)</option>
+                  <option>10.10.1.0/24 — Management (VLAN 20)</option>
+                  <option>172.16.0.0/22 — Dev/Test (VLAN 30)</option>
+                  <option>192.168.100.0/24 — DMZ (VLAN 50)</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Status <span class="text-danger">*</span></label>
+                <select class="form-select">
+                  <option value="">— Select Status —</option>
+                  <option selected>Assigned</option>
+                  <option>Available</option>
+                  <option>Reserved</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Hostname</label>
+                <input type="text" class="form-control fw-mono" placeholder="e.g. web-prod-01">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">DNS Name</label>
+                <input type="text" class="form-control fw-mono" placeholder="e.g. web-prod-01.corp.local">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">MAC Address</label>
+                <input type="text" class="form-control fw-mono" placeholder="e.g. 00:50:56:a1:2b:3c">
+              </div>
+            </div>
+
+            <!-- Assignment -->
+            <div class="section-header"><i class="bi bi-person-badge me-2"></i>Assignment</div>
+            <div class="row g-3 mb-4">
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Device Type</label>
+                <select class="form-select">
+                  <option value="">— Select Type —</option>
+                  <option>VirtualMachine</option>
+                  <option>PhysicalServer</option>
+                  <option>NetworkDevice</option>
+                  <option>Workstation</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Assigned To</label>
+                <input type="text" class="form-control" placeholder="e.g. Web Team">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Operating System</label>
+                <input type="text" class="form-control" placeholder="e.g. Windows Server 2019">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Owner</label>
+                <input type="text" class="form-control" placeholder="e.g. Infrastructure">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Environment</label>
+                <select class="form-select">
+                  <option value="">— Select Environment —</option>
+                  <option>Production</option>
+                  <option>Staging</option>
+                  <option>Development</option>
+                  <option>Test</option>
+                  <option>DR</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Virtualization -->
+            <div class="section-header"><i class="bi bi-display me-2"></i>Virtualization (if applicable)</div>
+            <div class="row g-3 mb-4">
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">VM Name</label>
+                <input type="text" class="form-control fw-mono" placeholder="e.g. web-prod-01">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">vCenter</label>
+                <input type="text" class="form-control fw-mono" placeholder="e.g. vcenter01.corp.local">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">ESX Host</label>
+                <input type="text" class="form-control fw-mono" placeholder="e.g. esx-01.corp.local">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Power State</label>
+                <select class="form-select">
+                  <option value="">— Unknown —</option>
+                  <option>poweredOn</option>
+                  <option>poweredOff</option>
+                  <option>suspended</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Notes -->
+            <div class="section-header"><i class="bi bi-sticky me-2"></i>Notes</div>
+            <div class="mb-4">
+              <textarea class="form-control" rows="3" placeholder="Optional notes about this IP address..."></textarea>
+            </div>
+
+            <!-- Form Buttons -->
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-success">
+                <i class="bi bi-check-circle me-1"></i>Save IP Address
+              </button>
+              <a href="#" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-secondary py-3 mt-4">
+  <div class="container-fluid px-4 text-center small">
+    IP Address Manager &mdash; RVTools Integration &mdash; 2026
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
