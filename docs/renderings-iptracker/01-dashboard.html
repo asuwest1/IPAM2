@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — IP Address Manager</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    body { font-size: 0.9rem; background-color: #f8f9fa; }
+    .fw-mono { font-family: Consolas, monospace; }
+    .stat-card-big .display-6 { font-size: 2.2rem; font-weight: 700; }
+    .progress { height: 10px; }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="#"><i class="bi bi-hdd-network-fill me-2 text-primary"></i>IP Address Manager</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" href="#"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#"><i class="bi bi-hdd-network me-1"></i>IP Addresses</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#"><i class="bi bi-router me-1"></i>Networks</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-success" href="#"><i class="bi bi-file-earmark-excel me-1"></i>RVTools Import</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#"><i class="bi bi-plus-circle me-1"></i>Add IP</a>
+        </li>
+      </ul>
+      <span class="navbar-text text-secondary small">admin@corp.local</span>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<div class="container-fluid py-4 px-4">
+
+  <div class="d-flex align-items-center mb-4">
+    <h4 class="mb-0 fw-bold"><i class="bi bi-speedometer2 me-2 text-primary"></i>Dashboard</h4>
+    <span class="ms-3 text-muted small">Last updated: May 23, 2026 08:45</span>
+  </div>
+
+  <!-- Top Summary Row: 4 big stat cards -->
+  <div class="row g-3 mb-3">
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm h-100 stat-card-big">
+        <div class="card-body text-center py-4">
+          <div class="display-6 text-primary mb-1">127</div>
+          <div class="text-muted fw-semibold">Total IPs Tracked</div>
+          <i class="bi bi-hdd-network fs-2 text-primary opacity-25 mt-2 d-block"></i>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm h-100 stat-card-big">
+        <div class="card-body text-center py-4">
+          <div class="display-6 text-success mb-1">94</div>
+          <div class="text-muted fw-semibold">Assigned</div>
+          <i class="bi bi-check-circle fs-2 text-success opacity-25 mt-2 d-block"></i>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm h-100 stat-card-big">
+        <div class="card-body text-center py-4">
+          <div class="display-6 text-info mb-1">4</div>
+          <div class="text-muted fw-semibold">Networks</div>
+          <i class="bi bi-router fs-2 text-info opacity-25 mt-2 d-block"></i>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm h-100 stat-card-big">
+        <div class="card-body text-center py-4">
+          <div class="display-6 text-warning mb-1">78</div>
+          <div class="text-muted fw-semibold">Virtual Machines</div>
+          <i class="bi bi-pc-display fs-2 text-warning opacity-25 mt-2 d-block"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Second Row: 4 smaller stat cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body d-flex align-items-center py-3">
+          <i class="bi bi-circle fs-3 text-secondary me-3"></i>
+          <div>
+            <div class="fw-bold fs-5">33</div>
+            <div class="text-muted small">Available</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body d-flex align-items-center py-3">
+          <i class="bi bi-bookmark fs-3 text-secondary me-3"></i>
+          <div>
+            <div class="fw-bold fs-5">5</div>
+            <div class="text-muted small">Reserved</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body d-flex align-items-center py-3">
+          <i class="bi bi-server fs-3 text-secondary me-3"></i>
+          <div>
+            <div class="fw-bold fs-5">12</div>
+            <div class="text-muted small">Physical Servers</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body d-flex align-items-center py-3">
+          <i class="bi bi-file-earmark-excel fs-3 text-success me-3"></i>
+          <div>
+            <div class="fw-bold fs-5">05/20/2026</div>
+            <div class="text-muted small">Last Import</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Two-column layout -->
+  <div class="row g-3 mb-4">
+    <!-- Left: Network Utilization -->
+    <div class="col-md-6">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-header bg-dark text-white fw-semibold">
+          <i class="bi bi-bar-chart-line me-2"></i>Network Utilization
+        </div>
+        <div class="card-body">
+          <table class="table table-sm mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Network</th>
+                <th>VLAN</th>
+                <th>Used / Total</th>
+                <th style="width:35%">Utilization</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-mono">10.10.0.0/24</td>
+                <td><span class="badge bg-secondary">10</span></td>
+                <td class="small text-muted">74 / 254</td>
+                <td>
+                  <div class="progress">
+                    <div class="progress-bar bg-danger" style="width:74%"></div>
+                  </div>
+                  <div class="small text-muted mt-1">74% — Production Servers</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="fw-mono">10.10.1.0/24</td>
+                <td><span class="badge bg-secondary">20</span></td>
+                <td class="small text-muted">45 / 254</td>
+                <td>
+                  <div class="progress">
+                    <div class="progress-bar bg-success" style="width:45%"></div>
+                  </div>
+                  <div class="small text-muted mt-1">45% — Management</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="fw-mono">172.16.0.0/22</td>
+                <td><span class="badge bg-secondary">30</span></td>
+                <td class="small text-muted">22 / 1022</td>
+                <td>
+                  <div class="progress">
+                    <div class="progress-bar bg-success" style="width:22%"></div>
+                  </div>
+                  <div class="small text-muted mt-1">22% — Dev/Test</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="fw-mono">192.168.100.0/24</td>
+                <td><span class="badge bg-secondary">50</span></td>
+                <td class="small text-muted">60 / 254</td>
+                <td>
+                  <div class="progress">
+                    <div class="progress-bar bg-warning" style="width:60%"></div>
+                  </div>
+                  <div class="small text-muted mt-1">60% — DMZ</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Recent RVTools Imports -->
+    <div class="col-md-6">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-header bg-dark text-white fw-semibold d-flex align-items-center justify-content-between">
+          <span><i class="bi bi-file-earmark-excel me-2 text-success"></i>Recent RVTools Imports</span>
+          <a href="#" class="btn btn-sm btn-success"><i class="bi bi-upload me-1"></i>Import</a>
+        </div>
+        <div class="card-body p-0">
+          <table class="table table-sm mb-0">
+            <thead class="table-dark">
+              <tr>
+                <th>Filename</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>VMs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="small fw-mono">RVTools_20260520.xlsx</td>
+                <td class="small">05/20/2026</td>
+                <td><span class="badge bg-success">Success</span></td>
+                <td>78</td>
+              </tr>
+              <tr>
+                <td class="small fw-mono">RVTools_20260513.xlsx</td>
+                <td class="small">05/13/2026</td>
+                <td><span class="badge bg-success">Success</span></td>
+                <td>81</td>
+              </tr>
+              <tr>
+                <td class="small fw-mono">RVTools_20260506.xlsx</td>
+                <td class="small">05/06/2026</td>
+                <td><span class="badge bg-success">Success</span></td>
+                <td>75</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer bg-transparent text-muted small">
+          <a href="#" class="text-decoration-none">View all import history &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Row -->
+  <div class="row g-3">
+    <!-- IPs by Device Type -->
+    <div class="col-md-5">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-header bg-dark text-white fw-semibold">
+          <i class="bi bi-pie-chart me-2"></i>IPs by Device Type
+        </div>
+        <div class="card-body">
+          <div class="mb-3">
+            <div class="d-flex justify-content-between mb-1">
+              <span><i class="bi bi-pc-display text-warning me-2"></i>Virtual Machine</span>
+              <span class="fw-bold">78</span>
+            </div>
+            <div class="progress">
+              <div class="progress-bar bg-warning" style="width: 78%"></div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between mb-1">
+              <span><i class="bi bi-server text-primary me-2"></i>Physical Server</span>
+              <span class="fw-bold">12</span>
+            </div>
+            <div class="progress">
+              <div class="progress-bar bg-primary" style="width: 12%"></div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between mb-1">
+              <span><i class="bi bi-router text-info me-2"></i>Network Device</span>
+              <span class="fw-bold">8</span>
+            </div>
+            <div class="progress">
+              <div class="progress-bar bg-info" style="width: 8%"></div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between mb-1">
+              <span><i class="bi bi-question-circle text-secondary me-2"></i>Other</span>
+              <span class="fw-bold">5</span>
+            </div>
+            <div class="progress">
+              <div class="progress-bar bg-secondary" style="width: 5%"></div>
+            </div>
+          </div>
+          <div class="mb-1">
+            <div class="d-flex justify-content-between mb-1">
+              <span><i class="bi bi-laptop text-success me-2"></i>Workstation</span>
+              <span class="fw-bold">4</span>
+            </div>
+            <div class="progress">
+              <div class="progress-bar bg-success" style="width: 4%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recently Added -->
+    <div class="col-md-7">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-header bg-dark text-white fw-semibold">
+          <i class="bi bi-clock-history me-2"></i>Recently Added
+        </div>
+        <div class="card-body p-0">
+          <table class="table table-sm table-hover mb-0">
+            <thead class="table-dark">
+              <tr>
+                <th>IP Address</th>
+                <th>Hostname</th>
+                <th>Network</th>
+                <th>Type</th>
+                <th>Added</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-mono"><a href="#" class="text-decoration-none">10.10.0.10</a></td>
+                <td>web-prod-01</td>
+                <td><span class="badge bg-primary bg-opacity-75">Production</span></td>
+                <td><i class="bi bi-pc-display text-warning me-1"></i>VM</td>
+                <td class="text-muted small">05/20/2026</td>
+              </tr>
+              <tr>
+                <td class="fw-mono"><a href="#" class="text-decoration-none">10.10.0.11</a></td>
+                <td>web-prod-02</td>
+                <td><span class="badge bg-primary bg-opacity-75">Production</span></td>
+                <td><i class="bi bi-pc-display text-warning me-1"></i>VM</td>
+                <td class="text-muted small">05/20/2026</td>
+              </tr>
+              <tr>
+                <td class="fw-mono"><a href="#" class="text-decoration-none">172.16.0.20</a></td>
+                <td>dev-app-01</td>
+                <td><span class="badge bg-info text-dark bg-opacity-75">Dev/Test</span></td>
+                <td><i class="bi bi-pc-display text-warning me-1"></i>VM</td>
+                <td class="text-muted small">05/20/2026</td>
+              </tr>
+              <tr>
+                <td class="fw-mono"><a href="#" class="text-decoration-none">192.168.100.5</a></td>
+                <td>proxy-01</td>
+                <td><span class="badge bg-warning text-dark bg-opacity-75">DMZ</span></td>
+                <td><i class="bi bi-pc-display text-warning me-1"></i>VM</td>
+                <td class="text-muted small">05/13/2026</td>
+              </tr>
+              <tr>
+                <td class="fw-mono"><a href="#" class="text-decoration-none">10.10.1.5</a></td>
+                <td>mgmt-switch-01</td>
+                <td><span class="badge bg-secondary">Management</span></td>
+                <td><i class="bi bi-router text-info me-1"></i>Network</td>
+                <td class="text-muted small">04/02/2026</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer bg-transparent text-muted small">
+          <a href="#" class="text-decoration-none">View all IP addresses &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-secondary text-center py-3 mt-4 small">
+  IP Address Manager &mdash; RVTools Integration &mdash; 2026
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
